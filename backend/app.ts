@@ -11,6 +11,11 @@ app.get("/api/status", (req, res) => {
   res.json({ message: "Server is running", time: new Date().toISOString() });
 });
 
+app.post("/ai/users-move", (req, res) => {
+  const { message } = req.body;
+  res.json({ message });
+});
+
 const httpServer = createServer(app);
 
 // Attach Socket.IO to the same HTTP server
