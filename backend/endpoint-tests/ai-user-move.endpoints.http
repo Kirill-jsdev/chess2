@@ -1,0 +1,6 @@
+POST http://localhost:3000/ai/user-move
+Content-Type: application/json
+
+{
+  "userMove": "e2-e4"
+}

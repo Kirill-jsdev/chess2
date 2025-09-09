@@ -1,7 +1,12 @@
+import dotenv from "dotenv";
 import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import { MoveEvent } from "./types";
+import { run } from "@openai/agents";
+import { chessPlayerAgent } from "./agents/chessPlayerAgent";
+
+dotenv.config();
 
 const app = express();
 
@@ -11,9 +16,12 @@ app.get("/api/status", (req, res) => {
   res.json({ message: "Server is running", time: new Date().toISOString() });
 });
 
-app.post("/ai/users-move", (req, res) => {
-  const { message } = req.body;
-  res.json({ message });
+app.post("/ai/user-move", async (req, res) => {
+  const { userMove } = req.body;
+  const result = await run(chessPlayerAgent, userMove);
+  const opponentMove = (result.state._modelResponses?.[0]?.output?.[0] as any)?.content?.[0]?.text ?? "No response available";
+
+  res.json({ opponentMove: opponentMove });
 });
 
 const httpServer = createServer(app);
